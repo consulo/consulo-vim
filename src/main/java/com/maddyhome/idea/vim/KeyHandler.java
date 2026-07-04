@@ -605,7 +605,8 @@ public class KeyHandler {
     // What are the modifiers? Is zero OK?
     final AnActionEvent event = new AnActionEvent(null, context, "", action.getTemplatePresentation(),
                                                   ActionManager.getInstance(), 0);
-    action.update(event);
+    // disabled we not fully allow that
+    // TODO action.update(event);
     if (event.getPresentation().isEnabled()) {
       action.actionPerformed(event);
       return true;

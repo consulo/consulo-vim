@@ -27,11 +27,7 @@ import consulo.project.ui.notification.Notification;
 import consulo.project.ui.notification.NotificationType;
 import consulo.project.ui.notification.event.NotificationListener;
 import consulo.codeEditor.Editor;
-import consulo.ui.ex.action.ActionManager;
-import consulo.ui.ex.action.AnAction;
-import consulo.ui.ex.action.AnActionEvent;
-import consulo.ui.ex.action.EmptyAction;
-import consulo.ui.ex.action.KeyboardShortcut;
+import consulo.ui.ex.action.*;
 import consulo.ui.ex.keymap.util.KeymapUtil;
 import consulo.ide.setting.ShowSettingsUtil;
 import consulo.application.dumb.DumbAware;
@@ -63,7 +59,7 @@ import static java.awt.event.KeyEvent.*;
  *
  * These keys are not passed to {@link VimTypedActionHandler} and should be handled by actions.
  */
-public class VimShortcutKeyAction extends AnAction implements DumbAware {
+public class VimShortcutKeyAction extends AnAction implements DumbAware, AnActionWithSyncUpdate {
   private static final String ACTION_ID = "VimShortcutKeyAction";
 
   @NotNull public static final Set<KeyStroke> VIM_ONLY_EDITOR_KEYS = ImmutableSet.<KeyStroke>builder()

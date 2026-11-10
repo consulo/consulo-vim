@@ -28,6 +28,7 @@ import consulo.project.ui.notification.NotificationType;
 import consulo.project.ui.notification.event.NotificationListener;
 import consulo.codeEditor.Editor;
 import consulo.ui.ex.action.*;
+import consulo.ui.ex.awtUnsafe.TargetAWT;
 import consulo.ui.ex.keymap.util.KeymapUtil;
 import consulo.ide.setting.ShowSettingsUtil;
 import consulo.application.dumb.DumbAware;
@@ -135,7 +136,7 @@ public class VimShortcutKeyAction extends AnAction implements DumbAware, AnActio
       "Using the <b>%s</b> shortcut for Vim emulation.<br/>" +
       "You can redefine it as an <a href='#ide'>IDE shortcut</a> or " +
       "configure its handler in <a href='#settings'>Vim Emulation</a> settings.",
-      KeymapUtil.getShortcutText(new KeyboardShortcut(keyStroke, null)));
+      KeymapUtil.getShortcutText(new KeyboardShortcut(TargetAWT.from(keyStroke), null)));
     final NotificationListener listener = new NotificationListener.Adapter() {
       @Override
       protected void hyperlinkActivated(@NotNull Notification notification, @NotNull HyperlinkEvent e) {

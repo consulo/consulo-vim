@@ -36,6 +36,7 @@ import consulo.codeEditor.EditorFactory;
 import consulo.logging.Logger;
 import consulo.ui.ex.action.*;
 import consulo.ui.ex.action.util.ActionUtil;
+import consulo.ui.ex.awtUnsafe.TargetAWT;
 import consulo.ui.ex.keymap.Keymap;
 import consulo.ui.ex.keymap.KeymapManager;
 import org.jdom.Element;
@@ -184,7 +185,7 @@ public class KeyGroup {
     public List<AnAction> getKeymapConflicts(@NotNull KeyStroke keyStroke) {
         final KeymapManager keymapManager = KeymapManager.getInstance();
         final Keymap keymap = keymapManager.getActiveKeymap();
-        final KeyboardShortcut shortcut = new KeyboardShortcut(keyStroke, null);
+        final KeyboardShortcut shortcut = new KeyboardShortcut(TargetAWT.from(keyStroke), null);
         final Map<String, ArrayList<KeyboardShortcut>> conflicts = keymap.getConflicts("", shortcut);
         final List<AnAction> actions = new ArrayList<AnAction>();
         for (String actionId : conflicts.keySet()) {
@@ -406,7 +407,7 @@ public class KeyGroup {
     private static ShortcutSet toShortcutSet(@NotNull Collection<KeyStroke> keyStrokes) {
         final List<consulo.ui.ex.action.Shortcut> shortcuts = new ArrayList<consulo.ui.ex.action.Shortcut>();
         for (KeyStroke key : keyStrokes) {
-            shortcuts.add(new KeyboardShortcut(key, null));
+            shortcuts.add(new KeyboardShortcut(TargetAWT.from(key), null));
         }
         return new CustomShortcutSet(shortcuts.toArray(new consulo.ui.ex.action.Shortcut[shortcuts.size()]));
     }
@@ -473,7 +474,7 @@ public class KeyGroup {
     @NotNull
     private static List<AnAction> getLocalActions(@NotNull Component component, @NotNull KeyStroke keyStroke) {
         final List<AnAction> results = new ArrayList<AnAction>();
-        final KeyboardShortcut keyStrokeShortcut = new KeyboardShortcut(keyStroke, null);
+        final KeyboardShortcut keyStrokeShortcut = new KeyboardShortcut(TargetAWT.from(keyStroke), null);
         for (Component c = component; c != null; c = c.getParent()) {
             if (c instanceof JComponent) {
                 final List<AnAction> actions = ActionUtil.getActions((JComponent) c);
@@ -497,7 +498,7 @@ public class KeyGroup {
     private static List<AnAction> getKeymapActions(@NotNull KeyStroke keyStroke) {
         final List<AnAction> results = new ArrayList<AnAction>();
         final Keymap keymap = KeymapManager.getInstance().getActiveKeymap();
-        for (String id : keymap.getActionIds(keyStroke)) {
+        for (String id : keymap.getActionIds(TargetAWT.from(keyStroke))) {
             final AnAction action = ActionManager.getInstance().getAction(id);
             if (action != null) {
                 results.add(action);

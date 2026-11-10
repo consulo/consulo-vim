@@ -24,6 +24,7 @@ import consulo.ui.ex.action.ActionManager;
 import consulo.ui.ex.action.AnAction;
 import consulo.ui.ex.action.KeyboardShortcut;
 import consulo.ui.ex.action.Shortcut;
+import consulo.ui.ex.awtUnsafe.TargetAWT;
 import consulo.util.lang.StringUtil;
 import com.maddyhome.idea.vim.ex.CommandHandler;
 import com.maddyhome.idea.vim.ex.ExCommand;
@@ -64,7 +65,7 @@ public class ActionListHandler extends CommandHandler {
           builder.append(" ");
           if (shortcut instanceof KeyboardShortcut) {
             final KeyboardShortcut keyboardShortcut = (KeyboardShortcut)shortcut;
-            builder.append(StringHelper.toKeyNotation(keyboardShortcut.getFirstKeyStroke()));
+            builder.append(StringHelper.toKeyNotation(TargetAWT.to(keyboardShortcut.getFirstKeyStroke())));
           }
           else {
             builder.append(shortcut.toString());

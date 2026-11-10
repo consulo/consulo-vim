@@ -32,6 +32,7 @@ import consulo.ui.ex.awt.JBScrollPane;
 import consulo.ui.ex.awt.UIUtil;
 import consulo.ui.ex.awt.table.ComboBoxTableRenderer;
 import consulo.ui.ex.awt.table.StripeTable;
+import consulo.ui.ex.awtUnsafe.TargetAWT;
 import consulo.ui.ex.keymap.util.KeymapUtil;
 import jakarta.annotation.Nonnull;
 import org.jetbrains.annotations.Nls;
@@ -197,7 +198,7 @@ public class VimEmulationConfigurable implements ApplicationConfigurable {
           final Row row = myRows.get(rowIndex);
           switch (column) {
             case KEYSTROKE:
-              return KeymapUtil.getShortcutText(new KeyboardShortcut(row.getKeyStroke(), null));
+              return KeymapUtil.getShortcutText(new KeyboardShortcut(TargetAWT.from(row.getKeyStroke()), null));
             case IDE_ACTION:
               return row.getAction().getTemplatePresentation().getText();
             case OWNER:
